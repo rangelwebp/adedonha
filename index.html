@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Adedonha</title>
+
+		<!-- Fonte Inter via CDN -->
+		<link href="https://fonts.cdnfonts.com/css/inter" rel="stylesheet" />
+		<!-- [web:14] -->
+
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family: "Inter", sans-serif; /* [web:6][web:14] */
+				background-color: #ffffff;
+				color: #1f2933; /* cinza bem escuro */
+				min-height: 100vh;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.app {
+				width: 100%;
+				max-width: 480px;
+				padding: 16px;
+			}
+
+			.card {
+				border-radius: 12px;
+				border: 1px solid #e5e7eb;
+				padding: 24px;
+				text-align: center;
+				box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+			}
+
+			.title {
+				font-size: 20px;
+				font-weight: 600;
+				margin-bottom: 16px;
+			}
+
+			.pergunta {
+				font-size: 18px;
+				margin-bottom: 16px;
+			}
+
+			.letra-label {
+				font-size: 14px;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: #6b7280;
+				margin-bottom: 4px;
+			}
+
+			.letra {
+				font-size: 40px;
+				font-weight: 700;
+				margin-bottom: 20px;
+			}
+
+			.timer {
+				font-size: 32px;
+				font-weight: 600;
+				margin-bottom: 24px;
+			}
+
+			.btn {
+				width: 100%;
+				padding: 14px 16px;
+				border-radius: 999px;
+				border: none;
+				background-color: #111827;
+				color: #ffffff;
+				font-size: 16px;
+				font-weight: 500;
+				cursor: pointer;
+			}
+
+			.btn:active {
+				transform: scale(0.98);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="app">
+			<div class="card">
+				<div class="title">Adedonha</div>
+
+				<div class="pergunta" id="pergunta">
+					Toque no botão para começar
+				</div>
+
+				<div class="letra-label">Com a letra</div>
+				<div class="letra" id="letra">-</div>
+
+				<div class="timer" id="timer">10</div>
+
+				<button class="btn" id="btnNova">Nova rodada</button>
+			</div>
+		</div>
+
+		<script>
+			const perguntas = [
+				"Nome de Pessoa (Feminino)",
+				"Nome de Pessoa (Masculino)",
+				"CEP (Cidade, Estado ou País)",
+				"Animal",
+				"Fruta, Legume ou Verdura",
+				"Cor",
+				"Profissão",
+				"Objeto",
+				"Marca de Carro",
+				"Tem na Geladeira",
+				"Tem no Banheiro",
+				"Tem na Cozinha",
+				"Tem na Bolsa de Mulher",
+				"Tem na Escola",
+				"Lugar para passar férias",
+				"Coisa que compramos na Farmácia",
+				"Meu vizinho é...",
+				"Nome de Galã de Novela Mexicana",
+				"Nome de Dupla Sertaneja",
+				"Personagem de Desenho Animado",
+				"Cantor, Cantora ou Banda",
+				"Time de Futebol (ou Esporte)",
+				"Celebridade/Famoso",
+				"Marca",
+				"Sabor de Pizza ou Doce/Sobremesa",
+				"Eletrodoméstico",
+				"Palavra em Inglês",
+				"Verbo (Ação)",
+				"Nome de Bandido",
+			];
+
+			const letras = [
+				"A",
+				"B",
+				"C",
+				"D",
+				"E",
+				"F",
+				"G",
+				"H",
+				"I",
+				"J",
+				"L",
+				"M",
+				"N",
+				"O",
+				"P",
+				"Q",
+				"R",
+				"S",
+				"T",
+				"U",
+				"V",
+			];
+
+			const perguntaEl = document.getElementById("pergunta");
+			const letraEl = document.getElementById("letra");
+			const timerEl = document.getElementById("timer");
+			const btnNova = document.getElementById("btnNova");
+
+			let intervalo = null;
+			const TEMPO_INICIAL = 10; // segundos
+
+			function sortearItem(array) {
+				const indice = Math.floor(Math.random() * array.length); // [web:7]
+				return array[indice];
+			}
+
+			function iniciarRodada() {
+				// sortear pergunta e letra
+				perguntaEl.textContent = sortearItem(perguntas);
+				letraEl.textContent = sortearItem(letras);
+
+				// resetar e iniciar countdown
+				let tempo = TEMPO_INICIAL;
+				timerEl.textContent = tempo;
+
+				if (intervalo !== null) {
+					clearInterval(intervalo);
+				}
+
+				intervalo = setInterval(() => {
+					// [web:7]
+					tempo -= 1;
+					timerEl.textContent = tempo;
+
+					if (tempo <= 0) {
+						clearInterval(intervalo);
+						intervalo = null;
+					}
+				}, 1000);
+			}
+
+			btnNova.addEventListener("click", iniciarRodada);
+		</script>
+	</body>
+</html>
